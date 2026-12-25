@@ -1,4 +1,9 @@
-# SLAM Toolbox tuning for the LIMO mapping and loop-closing profiles.
+# SLAM Toolbox online-mapping profile for the LIMO.
+#
+# This profile configures the ROS 2 SLAM Toolbox node directly through
+# ros__parameters. It expects a differential-drive robot published with the
+# frames and /scan topic named below. The values favor a bounded local indoor
+# map and retain enough scan history for loop closure.
 slam_toolbox:
   ros__parameters:
 
@@ -11,6 +16,8 @@ slam_toolbox:
     ceres_loss_function: HUBER                   # Robust to loop closure outliers
 
     # ROS Parameters
+    # The frame names must agree with tf publishers for odometry and the robot
+    # base; /scan is the LaserScan source consumed during mapping.
     odom_frame: odom
     map_frame: map
     base_frame: base_footprint
@@ -31,6 +38,8 @@ slam_toolbox:
     enable_interactive_mode: true
 
     # General Parameters
+    # Scan matching and correlation settings balance pose accuracy with mobile
+    # robot speed and indoor scan density.
     use_scan_matching: true
     use_scan_barycenter: true
     minimum_travel_distance: 0.2                 # Lower: LIMO moves in small increments

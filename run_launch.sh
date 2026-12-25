@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Start the LIMO Gazebo simulation with an optional relative or absolute world path.
-# Usage:
-# ./run_launch.sh [world_path]
-# Example with the user's command:
-# ./run_launch.sh src/my_ros2_package/my_ros2_package/worlds/office2.world
+# Launch wrapper for the external limo_gazebosim package.
+# Usage: ./run_launch.sh [world_path]
+# Relative paths are resolved from WS_ROOT; absolute paths are passed directly.
 
 ROS_DISTRO=${ROS_DISTRO:-humble}
 WS_ROOT="/workspaces/cmp9767-robot_project_limo"

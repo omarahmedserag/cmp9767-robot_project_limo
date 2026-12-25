@@ -1,6 +1,6 @@
-// VS Code dev-container configuration for the L-CAS Humble ROS 2 image.
-// Port 5801 exposes the virtual desktop; postStartCommand restores the container
-// entrypoint and runs workspace setup after the remote environment starts.
+// VS Code uses the L-CAS image for its ROS 2 Humble base and preinstalled dependencies.
+// Port 5801 opens the virtual desktop; postStartCommand restores the entrypoint,
+// sources the ROS overlays, and builds this workspace after the container starts.
 {
 	"name": "L-CAS Humble CUDA-OpenGL Teaching Devcontainer",
 	"image": "lcas.lincoln.ac.uk/lcas/cmp9767:1.0",

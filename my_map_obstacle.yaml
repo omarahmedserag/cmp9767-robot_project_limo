@@ -1,0 +1,11 @@
+# Nav2-compatible occupancy-grid metadata for my_map_obstacle.pgm.
+# The origin differs from the base map because this scan used a separate
+# saved map frame and pose extent.
+image: my_map_obstacle.pgm
+mode: trinary
+resolution: 0.05
+origin: [-10, -9.28, 0]
+negate: 0
+# These values preserve the same occupancy interpretation as my_map.yaml.
+occupied_thresh: 0.65
+free_thresh: 0.25

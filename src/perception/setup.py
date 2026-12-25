@@ -1,3 +1,5 @@
+"""Packaging configuration for the perception ROS 2 package."""
+
 from setuptools import setup
 
 package_name = 'perception'
@@ -5,11 +7,12 @@ package_name = 'perception'
 setup(
     name=package_name,
     version='0.0.0',
-    py_modules=['detector'],  # ← because detector.py is directly in src/perception/
+    py_modules=['detector'],
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', ['launch/detector.launch.py']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -19,7 +22,7 @@ setup(
     license='Apache License 2.0',
     entry_points={
         'console_scripts': [
-            'detector = detector:main',  # ← module = detector.py, function = main()
+            'detector = detector:main',
         ],
     },
 )

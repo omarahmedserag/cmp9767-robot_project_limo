@@ -2,9 +2,9 @@
 <package format="3">
   <name>perception</name>
   <version>0.0.0</version>
-  <description>Simple color detection node for LIMO robot</description>
+  <description>ROS 2 camera perception node for detecting colored objects on the LIMO robot</description>
 
-  <maintainer email="you@example.com">Your Name</maintainer>
+  <maintainer email="omarseraj17@gmail.com">Omar Seraj</maintainer>
   <license>Apache License 2.0</license>
 
   <buildtool_depend>ament_python</buildtool_depend>

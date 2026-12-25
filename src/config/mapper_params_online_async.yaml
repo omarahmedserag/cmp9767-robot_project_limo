@@ -1,3 +1,4 @@
+# SLAM Toolbox tuning for the LIMO mapping and loop-closing profiles.
 slam_toolbox:
   ros__parameters:
 

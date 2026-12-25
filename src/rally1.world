@@ -1,4 +1,10 @@
 <sdf version='1.7'>
+  <!--
+    Alternate rally-course layout with a dense static wall arrangement.
+    It is retained as a second environment for mapping and localization
+    comparisons; the common ground plane and 1000 Hz ODE update rate match the
+    other Gazebo scenes in this repository.
+  -->
   <world name='default'>
     <light name='sun' type='directional'>
       <cast_shadows>1</cast_shadows>

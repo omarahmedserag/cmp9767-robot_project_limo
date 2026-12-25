@@ -1,4 +1,12 @@
 <?xml version='1.0'?>
+<!--
+Static Gazebo building model used by building1.world.
+
+The model separates collision boxes from visual grey boxes for each wall and
+door. Its pose offsets individual link positions into the same building
+reference frame; <static>1</static> prevents the architecture from being moved
+by dynamics. This file does not itself launch a robot or ROS 2 node.
+-->
 <sdf version='1.7'>
   <model name='building.world'>
     <pose>-0.115612 -0.889439 0 0 -0 0</pose>

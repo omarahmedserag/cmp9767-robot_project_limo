@@ -1,4 +1,10 @@
 <sdf version='1.7'>
+  <!--
+    Compact indoor maze used for short-range navigation and mapping trials.
+    The environment combines a grey ground plane with static walls and a door
+    represented by the named Untitled model. The 1 ms ODE step is shared with
+    the other project worlds to keep simulated sensor timing comparable.
+  -->
   <world name='default'>
     <light name='sun' type='directional'>
       <cast_shadows>1</cast_shadows>

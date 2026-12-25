@@ -1,4 +1,9 @@
 <sdf version='1.7'>
+  <!--
+    Large rally-course world with extensive exterior and interior wall geometry.
+    The Untitled model defines the course boundaries and obstacles; the state
+    snapshot and GUI camera preserve the scene layout captured in Gazebo.
+  -->
   <world name='default'>
     <light name='sun' type='directional'>
       <cast_shadows>1</cast_shadows>

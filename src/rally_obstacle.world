@@ -1,4 +1,10 @@
 <sdf version='1.7'>
+  <!--
+    Default obstacle course for run_launch.sh. It combines a static wall layout,
+    the embedded limo_gazebosim model and primitive coloured boxes, cylinders
+    and spheres. The embedded robot publishes differential-drive odometry,
+    wheel transforms and LaserScan/IMU/depth-camera topics through Gazebo plugins.
+  -->
   <world name='default'>
     <light name='sun' type='directional'>
       <cast_shadows>1</cast_shadows>
@@ -1388,6 +1394,9 @@
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
+      <!-- The embedded LIMO is a non-static four-wheel model with a diff-drive
+           plugin and sensors. The following links and joints define its base,
+           wheel geometry and Gazebo-ROS topic bridges. -->
       <model name='limo_gazebosim'>
         <pose>8.01264 -0.982266 0.145011 -3.6e-05 1.2e-05 -1.25613</pose>
         <scale>1 1 1</scale>
@@ -1422,6 +1431,8 @@
           <wrench>-0.177909 -0.020608 -0.722903 0 -0 0</wrench>
         </link>
       </model>
+      <!-- The primitive models are dynamic collision/visual placeholders for
+           navigation experiments; the differing colours support visual identification. -->
       <model name='unit_box'>
         <pose>-7.74135 3.2775 0.499995 0 -1e-05 0</pose>
         <scale>1 1 1</scale>

@@ -47,7 +47,7 @@
 | --- | --- |
 | `.devcontainer/` | Configure the ROS 2 development container and dependencies. |
 | `.github/workflows/` | Define automated GitHub Actions workflows. |
-| `src/` | Contain ROS 2 packages for robotic perception, navigation and simulation. |
+| `src/` | Contain the ROS 2 perception package, SLAM mapping configuration and Gazebo simulation assets. |
 | `docs/` | Document repository structure and file responsibilities. |
 | `.dockerignore` | Exclude unnecessary files from the Docker build context. |
 | `.gitignore` | Exclude generated files and local development artefacts from version control. |

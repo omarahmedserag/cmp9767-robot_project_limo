@@ -14,7 +14,7 @@ install/
 .gitmodules
 
 .keep
-# Exclude VCS metadata and common ROS 2 build products from container contexts.
+# Exclude VCS metadata and ignore files from the Docker build context.
 .git
 .gitignore
 .dockerignore

@@ -1,4 +1,4 @@
-# ROS and colcon generated build state is workspace-local and not source.
+# Exclude generated ROS/colcon outputs, editor metadata and local artefacts from version control.
 devel/
 log/
 build/

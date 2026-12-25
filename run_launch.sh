@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Start the LIMO Gazebo simulation with an optional relative or absolute world path.
 # Usage:
 # ./run_launch.sh [world_path]
 # Example with the user's command:

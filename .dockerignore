@@ -14,3 +14,10 @@ install/
 .gitmodules
 
 .keep
+# Exclude VCS metadata and common ROS 2 build products from container contexts.
+.git
+.gitignore
+.dockerignore
+.gitmodules
+
+# Keep the context small while preserving source and configuration files.

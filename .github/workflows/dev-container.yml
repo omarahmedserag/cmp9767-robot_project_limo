@@ -1,4 +1,7 @@
-name: 'devcontainer CI' 
+# Automated CI entrypoint for validating the VS Code dev-container definition.
+# The workflow checks the repository state and asks the devcontainers action
+# to construct the container without publishing an image.
+name: 'devcontainer CI'
 on:
   workflow_dispatch:
   pull_request:
@@ -12,12 +15,15 @@ jobs:
   build_devcontainer:
     runs-on: ubuntu-latest
     steps:
+      # Fetch repository content before devcontainer configuration is evaluated.
       - name: Checkout from github
         uses: actions/checkout@v3
       - name: extract the github reference
+        # Store the branch name without the refs/heads prefix for image tagging.
         run: echo "BRANCH=${GITHUB_REF##*/}" >> $GITHUB_ENV
       - name: "image name from repo name"
         id: docker_image_name
+        # Normalize the repository identifier before passing it to the action.
         run: echo "docker_image=${{ github.repository }}" | tr '[:upper:]' '[:lower:]' |sed 's/[^0-9,a-z,A-Z,=,_,\/]/-/g' >>${GITHUB_OUTPUT}
       - name: Build and run dev container task
         uses: devcontainers/ci@v0.3

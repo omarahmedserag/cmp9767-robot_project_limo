@@ -1,3 +1,4 @@
+# ROS and colcon generated build state is workspace-local and not source.
 devel/
 log/
 build/

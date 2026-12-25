@@ -1,5 +1,6 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
+// VS Code dev-container configuration for the L-CAS Humble ROS 2 image.
+// Port 5801 exposes the virtual desktop; postStartCommand restores the container
+// entrypoint and runs workspace setup after the remote environment starts.
 {
 	"name": "L-CAS Humble CUDA-OpenGL Teaching Devcontainer",
 	"image": "lcas.lincoln.ac.uk/lcas/cmp9767:1.0",

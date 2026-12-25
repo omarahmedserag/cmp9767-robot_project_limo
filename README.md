@@ -1,84 +1,74 @@
-## ROS2 Workspace Template
+# CMP9767 LIMO Robot Project
 
-This repository serves as a template for creating ROS2 packages, equipped with a basic CI workflow and devcontainer configuration.
+This repository provides a ROS 2 Humble workspace and Gazebo simulation assets for autonomous mapping and perceptual demonstrations with the AgileX LIMO. The primary implemented ROS 2 package is `perception`, which converts a camera image stream into timestamped red-object polygons. The remaining assets support the LIMO simulator, world-based testing, mapping configuration and development in a VS Code dev container.
 
-### Development Environment Setup
+## System Overview
 
-To begin development in a containerized environment:
+- `src/perception/` contains the red-region detector, its executable entry point and its ROS 2 launch description.
+- `src/config/mapper_params_online_async.yaml` tunes SLAM Toolbox for online mapping, scan matching and loop closure.
+- `src/*.world` files are Gazebo Classic SDF worlds used for indoor navigation and mapping experiments.
+- `src/building.world/model.sdf` is a reusable static building model embedded by `building1.world`.
+- `my_map.yaml` and `my_map_obstacle.yaml` describe the two PGM occupancy-map images; the PGM files are map data rather than source code.
+- `run_launch.sh` resolves a requested Gazebo world and launches the external `limo_gazebosim` package.
+- `.devcontainer/` defines the L-CAS ROS 2 development environment, while `.github/workflows/` validates its construction.
 
-1. **Use this repo as a template (You only do this once!):**
-   The best way to work with this repo is to use it as a template for your ROS package development, to do so, in the top right corner select `Use this template` and then `Create new repository`:
-   <img width="715" alt="image" src="https://github.com/user-attachments/assets/1d60f491-5e35-4bed-be62-3d35aba7e6b7">
+## Development Environment
 
-   Alternatively, you may choose to "Fork" the repository ([read here about the differences](https://docs.github.com/en/enterprise-server@2.22/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)). However, if you create a "fork" your repository will be public, which you may want to avoid for assessed work.
+Open the repository in VS Code and select **Reopen in Container**. The container definition in `.devcontainer/devcontainer.json` starts the L-CAS Humble image, exposes the virtual desktop on forwarded port `5801`, selects the `ros` user and enables optional GPU access for accelerated Gazebo rendering.
 
-   Then, in the next step specify the owner (yourself) and the repository name (e.g. `cmp3103`) you want to create as shown below (You are recommended to make this a _private_ repository until the marking of the assessment is complete):
+The post-create script sources ROS 2 and the mounted L-CAS overlay, builds workspace packages with symlink installation and adds shell aliases for RViz and a separate tidybot demonstration. The initial build uses `--continue-on-error`, so inspect `colcon` output and resolve package-specific failures rather than assuming the workspace is complete because the script exits successfully.
 
-   <img width="735" alt="image" src="https://github.com/user-attachments/assets/8b48fb41-d389-432b-80c4-9f623bc3f793">
+## Building the Workspace
 
-   You will end up having your own repository, which looks something like this:
+Inside the dev container:
 
-   <img width="923" alt="image" src="https://github.com/user-attachments/assets/dacc7fa2-43d5-46ce-94cb-1231ab63f4f3">
+```bash
+cd /workspaces/cmp9767-robot_project_limo
+colcon build --symlink-install
+source install/setup.bash
+```
 
+Symlink installation allows Python source changes in `src/perception/detector.py` to take effect without rebuilding the package for every edit.
 
-2. **Open in Visual Studio Code:**
-   Open your new repository in VSCode. The easiest way is to go to the git tab in VSCode and select `Clone Repository` and then copy the URL to the repository into the dialog that opens, e.g. `https://github.com/marc-hanheide/my-cmp3103-ws` in the example case. Then, choose the local folder you want to repository to be checked out into and choose to open the new workspace.
+## Launching the Simulator
 
-   <img width="577" alt="image" src="https://github.com/user-attachments/assets/71c78415-4461-464a-8b65-3ec046108846">
+The supplied shell launcher expects the repository at `/workspaces/cmp9767-robot_project_limo`:
 
-   After cloning the repository and opening it, VSCode will prompt you if you want to "Reopen in Container", as it has found a devContainer configuration. You should say "yes". Alternatively if you don't see the prompt, you can use the command palette (`Ctrl+Shift+P`) and search for the "Reopen in Container" command.
+```bash
+./run_launch.sh
+./run_launch.sh src/rally1.world
+./run_launch.sh /absolute/path/to/world.world
+```
 
-   <img width="451" alt="image" src="https://github.com/user-attachments/assets/6f4d2df4-bcb5-4887-8009-427aab59037c">
+With no argument, it selects `src/rally_obstacle.world`. Relative paths are resolved from the workspace root. The script sources Humble and the workspace overlay, if present, then launches:
 
-3. **Container Setup:**
-   Once reopened in the container, VSCode will initiate the building process and pull all necessary dependencies. You can monitor the building log within VSCode. This may take a while (in particular if you have not previouly used the computer with the container), as you entire image with all installations is being pulled.
-   
-   <img width="485" alt="image" src="https://github.com/user-attachments/assets/c3b8202c-dc8e-4f04-a80d-09bc1719a7d0">
+```bash
+ros2 launch limo_gazebosim limo_gazebo_diff.launch.py world:=<world-path>
+```
 
+The availability of `limo_gazebosim` and `limo_description` depends on the container image or workspace overlay; they are external dependencies in this repository.
 
-5. **Verify Container Environment:**
-   After the build completes, VSCode will connect to the container. You can verify that you are within the container environment.
+## Running the Perception Node
 
-   <img width="1746" alt="image" src="https://github.com/user-attachments/assets/47f9f505-d913-4b2c-a805-3d3ef0809751">
-   
-   See bottom left, saying "Dev Container":
-   <img width="311" alt="image" src="https://github.com/user-attachments/assets/04662426-e7ff-4a00-9838-14e125767895">
+After building and sourcing the workspace:
 
-   You can now open the virtual desktop (see next section) or a terminal in VSCode inside the DevContainer:
-   
-   <img width="1158" alt="image" src="https://github.com/user-attachments/assets/088b150f-5cb7-4c0d-b18a-448944f15ffa">
+```bash
+ros2 launch perception detector.launch.py
+```
 
+The node subscribes to `/limo/depth_camera_link/image_raw` as a `sensor_msgs/msg/Image`, converts the frame to an OpenCV BGR image and applies a conservative red-colour threshold. A contour analysis retains regions larger than `100` pixels squared and publishes one `geometry_msgs/msg/PolygonStamped` message per detection on `/object_polygon`. Each output reuses the input image header, preserving its timestamp and camera coordinate frame.
 
-### Devcontainer Features
+The node opens an annotated camera frame and a red-region mask while `visualisation` remains enabled. GUI availability depends on the desktop or display configuration.
 
-The devcontainer includes a virtual 3D accelerated (if the host has an NVIDIA GPU and docker runtime installed) desktop.
+## Mapping Configuration
 
+`src/config/mapper_params_online_async.yaml` defines a SLAM Toolbox profile for odometry frame `odom`, map frame `map`, robot frame `base_footprint`, LaserScan input `/scan`, online mapping and loop closure. The profile uses a `0.05 m` map resolution and an `8 m` maximum LiDAR range. It should be passed to the SLAM Toolbox node used in a particular launch configuration; no launch file in this repository currently loads it automatically.
 
-1. **Accessing the Desktop Interface:**
-   Open the user interface by navigating to the `PORTS` tab in VSCode, selected the URL labeled `desktop` to open it in your browser. You can also right-click on the URL it and choose "Preview in Editor" to have that desktop shown directly in VSCode, instead.
+## Gazebo Assets
 
-   <img width="934" alt="image" src="https://github.com/user-attachments/assets/d90e90ed-3d46-465a-8589-0f96fee5cff2">
+- `building1.world` contains a perimeter and internal-wall layout named `building.world`.
+- `maze.world` contains a smaller irregular maze layout.
+- `rally1.world` and `rally.world` provide separate larger rally-course layouts.
+- `rally_obstacle.world` is the default launch target and additionally contains the LIMO model, static-style obstacles and several primitive dynamic models.
 
-2. **Complete the connection:**
-   Click on "Connect".
-
-   <img width="404" alt="image" src="https://github.com/user-attachments/assets/33a370cb-6063-4242-ba34-c4997050dcae">
-
-   Your desktop will open. If you want the size of this virtual desktop to adjust automatically to your browser window, choose "Remote Resizing" in the options on the left hand side.
-
-   <img width="276" alt="image" src="https://github.com/user-attachments/assets/d455cb56-4eda-400d-bef2-bf1aa2ef1ca0">
-
-### Enjoy Development!
-
-By leveraging this setup, you can develop on a remote machine with a lightweight desktop interface. Magic! Furthermore, this template package provides very nice ROS2 functionality like syntax highlight and template code generation. 
-
-You can now use the VSCode terminal to launch all the commands you need and run code directly from VSCode in your devcontainer. Any windows you open from the terminal or from your code will appear in the virtual desktop (i.e. you Browser).
-
-**All ROS2 packages should go into the `src/` folder. Create them with `ros2 pkg create...`.**
-
-**The devcontainer installs all dependencies of the workspace automatically as much as possible, and also tries to build the workspace when it is created, to speed up later colcon builds.**
-
-### References
-
-1. [cmp3103-ws](https://github.com/UoL-SoCS/cmp3103-ws)
-2. [Get Started with Dev Containers in VS Code](https://youtu.be/b1RavPr_878?si=ADepc_VocOHTXP55)
+The wall and obstacle geometries provide both collision and visual representations. Each world stores a Gazebo `<state>` snapshot for startup state and a GUI orbit-camera view.

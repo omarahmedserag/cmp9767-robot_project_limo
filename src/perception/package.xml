@@ -1,4 +1,11 @@
 <?xml version="1.0"?>
+<!--
+Package manifest for the perception ament-Python package. These dependencies
+form the runtime chain from a ROS 2 image message to an OpenCV frame:
+rclpy provides the node API, sensor_msgs supplies Image, cv_bridge performs
+conversion, geometry_msgs supplies PolygonStamped and opencv-python supplies
+contour and threshold operations.
+-->
 <package format="3">
   <name>perception</name>
   <version>0.0.0</version>
